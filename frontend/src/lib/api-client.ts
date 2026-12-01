@@ -3,7 +3,17 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
 import type { ApiErrorEnvelope, AuthTokenResponse } from "@/types/api";
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+function normalizeApiBaseUrl(raw?: string): string {
+  const trimmed = (raw || "/api/v1").trim().replace(/\/+$/, "");
+  if (!trimmed) return "/api/v1";
+  if (trimmed.endsWith("/api/v1")) return trimmed;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return `${trimmed}/api/v1`;
+  }
+  return trimmed;
+}
+
+const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 let accessToken: string | null = null;
 let refreshPromise: Promise<string | null> | null = null;

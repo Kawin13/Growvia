@@ -28,9 +28,10 @@ import type {
 } from "@/types/api";
 
 function buildWebSocketUrl(conversationId: string, token: string): string {
-  const apiBase = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || "/api/v1").trim().replace(/\/+$/, "");
   if (apiBase.startsWith("http://") || apiBase.startsWith("https://")) {
-    const parsed = new URL(apiBase);
+    const normalized = apiBase.endsWith("/api/v1") ? apiBase : `${apiBase}/api/v1`;
+    const parsed = new URL(normalized);
     const wsProto = parsed.protocol === "https:" ? "wss:" : "ws:";
     const basePath = parsed.pathname.replace(/\/$/, "");
     return `${wsProto}//${parsed.host}${basePath}/messages/ws/${conversationId}?token=${encodeURIComponent(token)}`;
