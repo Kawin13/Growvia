@@ -58,14 +58,14 @@ export function PublicLayout() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5">
             {navLinks.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
                   cn(
-                    "text-sm font-medium transition-colors",
+                    "whitespace-nowrap text-sm font-medium transition-colors",
                     isActive
                       ? "text-emerald-700 font-semibold"
                       : "text-slate-600 hover:text-navy-900"
@@ -77,7 +77,7 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             {isAuthenticated && user ? (
               <>
                 <span className="text-sm font-medium text-slate-700">
@@ -101,7 +101,7 @@ export function PublicLayout() {
 
           <button
             type="button"
-            className="inline-flex md:hidden items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            className="inline-flex lg:hidden items-center justify-center rounded-lg p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
@@ -111,7 +111,7 @@ export function PublicLayout() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-slate-200 bg-white px-4 py-4 md:hidden">
+          <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
             <nav aria-label="Mobile navigation" className="flex flex-col space-y-2">
               {navLinks.map((item) => (
                 <NavLink
