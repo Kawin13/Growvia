@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowDownLeft, ArrowUpRight, Coins, Info, Lock, Wallet } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { GROWTH_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -74,6 +76,8 @@ export function WalletPage() {
           </Button>
         </div>
       </div>
+
+      <SectionSubnav items={GROWTH_SUBNAV} ariaLabel="My Growth sections" />
 
       <Alert className="border-slate-200 bg-slate-50 text-slate-800">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-navy-700" aria-hidden="true" />

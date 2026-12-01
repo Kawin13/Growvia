@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
-  Bell,
   Calendar,
   Check,
   CheckCheck,
@@ -13,6 +12,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { LEARNING_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,6 @@ import { ApiClientError, apiClient } from "@/lib/api-client";
 import type {
   AuditLogPublic,
   LearningRequestPublic,
-  NotificationListResponse,
   PaginatedResponse,
 } from "@/types/api";
 
@@ -32,7 +32,8 @@ export function RequestsPage() {
   const { user, refreshSession } = useAuth();
   const queryClient = useQueryClient();
 
-  const [activeTab, setActiveTab] = useState<"incoming" | "outgoing" | "notifications">("incoming");
+  const [activeTab, setActiveTab] = useState<"incoming" | "outgoing">("incoming");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
   const [scheduleId, setScheduleId] = useState<string | null>(null);
   const [scheduleStart, setScheduleStart] = useState("");
   const [meetingLink, setMeetingLink] = useState("");
@@ -47,7 +48,6 @@ export function RequestsPage() {
 
   const requestsQuery = useQuery({
     queryKey: ["learning-requests", activeTab],
-    enabled: activeTab !== "notifications",
     queryFn: async () => {
       const res = await apiClient.get<PaginatedResponse<LearningRequestPublic>>(
         "/learning-requests",
@@ -55,14 +55,6 @@ export function RequestsPage() {
           params: { box: activeTab === "incoming" ? "incoming" : "outgoing" },
         }
       );
-      return res.data;
-    },
-  });
-
-  const notificationsQuery = useQuery({
-    queryKey: ["notifications"],
-    queryFn: async () => {
-      const res = await apiClient.get<NotificationListResponse>("/notifications");
       return res.data;
     },
   });
@@ -144,32 +136,19 @@ export function RequestsPage() {
     },
   });
 
-  const readNotifMutation = useMutation({
-    mutationFn: async (id: string) => {
-      await apiClient.post(`/notifications/${id}/read`);
-    },
-    onSuccess: refreshAll,
-  });
-
-  const readAllNotifsMutation = useMutation({
-    mutationFn: async () => {
-      await apiClient.post("/notifications/read-all");
-    },
-    onSuccess: refreshAll,
-  });
-
-  const unreadCount = notificationsQuery.data?.unread_count ?? 0;
+  const filteredRequests = (requestsQuery.data?.items ?? []).filter(
+    (req) => statusFilter === "all" || req.status === statusFilter
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-display text-3xl font-extrabold text-navy-900">
-            Learning Requests & Notifications
+            Learning Requests
           </h1>
           <p className="mt-1 text-sm text-slate-600">
-            Manage 1-on-1 session lifecycles (PENDING → ACCEPTED → SCHEDULED → COMPLETED) and stay
-            notified. Available credits: <strong>{user?.credit_balance ?? 10}</strong>
+            Manage 1-on-1 session lifecycles (PENDING → ACCEPTED → SCHEDULED → COMPLETED). Available credits: <strong>{user?.credit_balance ?? 10}</strong>
           </p>
         </div>
 
@@ -189,89 +168,39 @@ export function RequestsPage() {
             onClick={() => setActiveTab("outgoing")}
           >
             <Send className="h-3.5 w-3.5" aria-hidden="true" />
-            Outgoing Requests
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant={activeTab === "notifications" ? "navy" : "ghost"}
-            onClick={() => setActiveTab("notifications")}
-          >
-            <Bell className="h-3.5 w-3.5" aria-hidden="true" />
-            Notifications {unreadCount > 0 ? `(${unreadCount})` : ""}
+            Sent Requests
           </Button>
         </div>
+      </div>
+
+      <SectionSubnav items={LEARNING_SUBNAV} ariaLabel="My Learning sections" />
+
+      <div className="flex flex-wrap items-center gap-2">
+        {["all", "pending", "accepted", "scheduled", "completed", "rejected", "cancelled"].map((st) => (
+          <Button
+            key={st}
+            type="button"
+            size="sm"
+            variant={statusFilter === st ? "navy" : "outline"}
+            onClick={() => setStatusFilter(st)}
+            className="capitalize"
+          >
+            {st}
+          </Button>
+        ))}
       </div>
 
       {errorMsg && <Alert variant="destructive">{errorMsg}</Alert>}
       {successMsg && <Alert variant="success">{successMsg}</Alert>}
 
-      {activeTab === "notifications" ? (
-        <Card>
-          <CardContent className="p-5 space-y-4">
-            <div className="flex items-center justify-between">
-              <p className="font-semibold text-navy-900">
-                Activity Notifications ({unreadCount} unread)
-              </p>
-              {unreadCount > 0 && (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() => readAllNotifsMutation.mutate()}
-                >
-                  <CheckCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  Mark all read
-                </Button>
-              )}
-            </div>
-
-            {!notificationsQuery.data || notificationsQuery.data.items.length === 0 ? (
-              <p className="text-sm text-slate-500 py-8 text-center">No notifications yet.</p>
-            ) : (
-              <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">
-                {notificationsQuery.data.items.map((notif) => (
-                  <div
-                    key={notif.id}
-                    className={`flex items-start justify-between gap-4 p-4 ${
-                      notif.is_read ? "bg-white" : "bg-emerald-50/50"
-                    }`}
-                  >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <p className="text-sm font-semibold text-navy-900">{notif.title}</p>
-                        {!notif.is_read && <Badge>New</Badge>}
-                      </div>
-                      <p className="text-sm text-slate-700">{notif.body}</p>
-                      <p className="text-xs text-slate-400">
-                        {new Date(notif.created_at).toLocaleString()}
-                      </p>
-                    </div>
-                    {!notif.is_read && (
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => readNotifMutation.mutate(notif.id)}
-                      >
-                        Mark read
-                      </Button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="space-y-4">
+      <div className="space-y-4">
           {requestsQuery.isLoading ? (
             <div className="h-44 animate-pulse rounded-xl border border-slate-200 bg-white" />
-          ) : !requestsQuery.data || requestsQuery.data.items.length === 0 ? (
+          ) : filteredRequests.length === 0 ? (
             <Card>
               <CardContent className="py-12 text-center space-y-3">
                 <p className="text-sm text-slate-600">
-                  No {activeTab} learning requests found.
+                  No {activeTab === "incoming" ? "received" : "sent"} learning requests found.
                 </p>
                 <Button variant="outline" asChild>
                   <Link to="/discover">Find Peers to Learn With</Link>
@@ -279,7 +208,7 @@ export function RequestsPage() {
               </CardContent>
             </Card>
           ) : (
-            requestsQuery.data.items.map((req) => {
+            filteredRequests.map((req) => {
               const isMentor = user?.id === req.mentor_id;
               const isLearner = user?.id === req.requester_id;
               const userConfirmed = isLearner
@@ -523,7 +452,6 @@ export function RequestsPage() {
             })
           )}
         </div>
-      )}
     </div>
   );
 }

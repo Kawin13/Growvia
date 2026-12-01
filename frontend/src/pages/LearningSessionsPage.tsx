@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 
+import { LEARNING_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -257,6 +259,8 @@ export function LearningSessionsPage() {
           {showScheduleForm ? "Close Form" : "Schedule Session"}
         </Button>
       </div>
+
+      <SectionSubnav items={LEARNING_SUBNAV} ariaLabel="My Learning sections" />
 
       {errorMsg && <Alert variant="destructive">{errorMsg}</Alert>}
       {successMsg && <Alert variant="success">{successMsg}</Alert>}

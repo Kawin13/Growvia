@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "react-router-dom";
 import {
   AlertTriangle,
   Building2,
@@ -47,6 +48,8 @@ import type {
 
 export function AdminPage() {
   const queryClient = useQueryClient();
+  const location = useLocation();
+  const isModWorkspace = location.pathname.startsWith("/mod");
 
   const [catName, setCatName] = useState("");
   const [catDescription, setCatDescription] = useState("");
@@ -555,11 +558,12 @@ export function AdminPage() {
         </div>
         <div>
           <h1 className="font-display text-2xl font-extrabold text-navy-900">
-            Moderation & Admin Console
+            {isModWorkspace ? "Moderation Workspace" : "Moderation & Admin Console"}
           </h1>
           <p className="text-sm text-slate-600">
-            Live database metrics, student governance, report moderation, credit auditing, and
-            college management.
+            {isModWorkspace
+              ? "Review student reports, session disputes, content safety, and moderation audit history."
+              : "Live database metrics, student governance, report moderation, credit auditing, and college management."}
           </p>
         </div>
       </div>

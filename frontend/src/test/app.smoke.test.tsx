@@ -887,11 +887,11 @@ describe("Growvia Phase 2 Routes, Auth Forms & Protected Guards", () => {
     renderAt("/requests");
     await waitFor(() => {
       expect(
-        screen.getByRole("heading", { name: /Learning Requests & Notifications/i })
+        screen.getByRole("heading", { name: /^Learning Requests$/i })
       ).toBeInTheDocument();
       expect(screen.getByText("Java Inheritance Walkthrough")).toBeInTheDocument();
-      expect(screen.getByRole("button", { name: /Accept/i })).toBeInTheDocument();
-      expect(screen.getByText(/Notifications \(1\)/i)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /^Accept$/i })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Notifications" })).toBeInTheDocument();
     });
   });
 

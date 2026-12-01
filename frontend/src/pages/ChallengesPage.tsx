@@ -2,6 +2,8 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Award, CheckCircle2, Clock, Sparkles, Terminal } from "lucide-react";
 
+import { GROWTH_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -92,6 +94,8 @@ export function ChallengesPage() {
           ))}
         </select>
       </div>
+
+      <SectionSubnav items={GROWTH_SUBNAV} ariaLabel="My Growth sections" />
 
       {errorMsg && <Alert variant="destructive">{errorMsg}</Alert>}
       {successMsg && <Alert variant="success">{successMsg}</Alert>}

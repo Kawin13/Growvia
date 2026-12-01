@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Compass, RotateCcw, Search, Sparkles, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { DISCOVER_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { StudentDiscoveryCard } from "@/components/discover/StudentDiscoveryCard";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -185,6 +187,8 @@ export function DiscoverPage() {
           )}
         </div>
       </div>
+
+      <SectionSubnav items={DISCOVER_SUBNAV} ariaLabel="Discover sections" />
 
       {/* Filters Card */}
       <Card>

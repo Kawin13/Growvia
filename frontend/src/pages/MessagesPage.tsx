@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
+import { COMMUNICATION_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -263,6 +265,8 @@ export function MessagesPage() {
           </Badge>
         )}
       </div>
+
+      <SectionSubnav items={COMMUNICATION_SUBNAV} ariaLabel="Communication sections" />
 
       {chatError && <Alert variant="destructive">{chatError}</Alert>}
 

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Bell, CheckCheck, Mail, Settings } from "lucide-react";
 
+import { COMMUNICATION_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -104,6 +106,8 @@ export function NotificationsPage() {
           </Button>
         </div>
       </div>
+
+      <SectionSubnav items={COMMUNICATION_SUBNAV} ariaLabel="Communication sections" />
 
       {errorMsg && <Alert variant="destructive">{errorMsg}</Alert>}
       {successMsg && <Alert variant="success">{successMsg}</Alert>}

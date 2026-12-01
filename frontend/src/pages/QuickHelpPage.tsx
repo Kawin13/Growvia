@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { DISCOVER_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -319,6 +321,8 @@ export function QuickHelpPage() {
           )}
         </div>
       </div>
+
+      <SectionSubnav items={DISCOVER_SUBNAV} ariaLabel="Discover sections" />
 
       {bannerError && <Alert variant="destructive">{bannerError}</Alert>}
       {bannerSuccess && <Alert variant="success">{bannerSuccess}</Alert>}

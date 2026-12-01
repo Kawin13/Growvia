@@ -3,6 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Building2, MapPin, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { DISCOVER_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -64,6 +66,8 @@ export function CollegesPage() {
           </Button>
         )}
       </div>
+
+      <SectionSubnav items={DISCOVER_SUBNAV} ariaLabel="Discover sections" />
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="relative">

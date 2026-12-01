@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
+import { GROWTH_SUBNAV } from "@/app/layouts/navigation-config";
+import { SectionSubnav } from "@/components/common/TabBar";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -317,6 +319,8 @@ export function PortfolioPage() {
           )}
         </div>
       </div>
+
+      {isOwner && <SectionSubnav items={GROWTH_SUBNAV} ariaLabel="My Growth sections" />}
 
       {errorMsg && (
         <Alert variant="destructive">
