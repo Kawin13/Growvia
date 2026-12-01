@@ -113,6 +113,11 @@ class Settings(BaseSettings):
             if not self.SUPABASE_JWT_ISSUER:
                 self.SUPABASE_JWT_ISSUER = f"{base}/auth/v1"
 
+        if self.FRONTEND_URL:
+            fe_origin = self.FRONTEND_URL.rstrip("/")
+            if fe_origin and fe_origin not in self.CORS_ORIGINS:
+                self.CORS_ORIGINS = [*self.CORS_ORIGINS, fe_origin]
+
         if self.APP_ENV == "production":
             if self.APP_DEBUG:
                 raise ValueError("APP_DEBUG must be false in production.")
