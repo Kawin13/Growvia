@@ -74,7 +74,7 @@ export function DiscoverPage() {
       const res = await apiClient.get<PaginatedResponse<CollegePublic>>("/colleges", {
         params: {
           ...(stateFilter ? { state: stateFilter } : {}),
-          page_size: 100,
+          page_size: 50,
         },
       });
       return res.data.items;
