@@ -40,8 +40,8 @@ export const STUDENT_NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/discover",
-    label: "Discover",
-    shortLabel: "Discover",
+    label: "Explore",
+    shortLabel: "Explore",
     icon: Compass,
     matchPrefixes: ["/discover", "/skills", "/quick-help", "/colleges"],
   },
@@ -54,8 +54,8 @@ export const STUDENT_NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/messages",
-    label: "Communication",
-    shortLabel: "Chat",
+    label: "Messages",
+    shortLabel: "Messages",
     icon: MessageSquare,
     matchPrefixes: ["/messages", "/notifications"],
   },
@@ -93,14 +93,15 @@ export const ADMIN_NAV_ITEMS: NavItem[] = [
 export const DISCOVER_SUBNAV: SubnavLink[] = [
   { to: "/discover", label: "Find Students", matchExact: true },
   { to: "/skills", label: "Explore Skills", matchExact: true },
-  { to: "/quick-help", label: "Quick Help", matchExact: true },
+  { to: "/quick-help", label: "Get Quick Help", matchExact: true },
   { to: "/colleges", label: "Colleges", matchExact: true },
 ];
 
 export const LEARNING_SUBNAV: SubnavLink[] = [
-  { to: "/learning", label: "Overview", matchExact: true },
-  { to: "/requests", label: "Learning Requests", matchExact: true },
-  { to: "/learning-sessions", label: "Sessions & History", matchExact: true },
+  { to: "/requests", label: "Requests", matchExact: true },
+  { to: "/learning-sessions", label: "Sessions", matchExact: true },
+  { to: "/learning?tab=teaching", label: "I'm Teaching", matchExact: true },
+  { to: "/learning?tab=learning", label: "I'm Learning", matchExact: true },
 ];
 
 export const COMMUNICATION_SUBNAV: SubnavLink[] = [
@@ -109,11 +110,11 @@ export const COMMUNICATION_SUBNAV: SubnavLink[] = [
 ];
 
 export const GROWTH_SUBNAV: SubnavLink[] = [
-  { to: "/growth", label: "Overview & Skills", matchExact: true },
-  { to: "/portfolio", label: "Skill Portfolio", matchExact: true },
-  { to: "/wallet", label: "Growvia Wallet", matchExact: true },
-  { to: "/reviews", label: "Reviews & Reputation", matchExact: true },
-  { to: "/challenges", label: "Challenges & Achievements", matchExact: true },
+  { to: "/growth", label: "My Skills", matchExact: true },
+  { to: "/portfolio", label: "My Portfolio", matchExact: true },
+  { to: "/wallet", label: "My Wallet", matchExact: true },
+  { to: "/reviews", label: "My Reputation", matchExact: true },
+  { to: "/challenges", label: "Challenges", matchExact: true },
 ];
 
 export function isNavItemActive(item: NavItem, pathname: string): boolean {
@@ -130,9 +131,9 @@ export function isNavItemActive(item: NavItem, pathname: string): boolean {
 
 export function getPageTitleForPath(pathname: string): string {
   if (pathname === "/dashboard" || pathname === "/home") return "Home";
-  if (pathname.startsWith("/discover")) return "Discover Students";
+  if (pathname.startsWith("/discover")) return "Explore";
   if (pathname.startsWith("/skills")) return "Explore Skills";
-  if (pathname.startsWith("/quick-help")) return "Quick Help";
+  if (pathname.startsWith("/quick-help")) return "Get Quick Help";
   if (pathname.startsWith("/colleges")) return "Colleges";
   if (pathname.startsWith("/learning-sessions")) return "Sessions & History";
   if (pathname.startsWith("/learning")) return "My Learning";

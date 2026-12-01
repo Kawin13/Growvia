@@ -60,16 +60,26 @@ interface StudentProfileFormProps {
   user: UserPublic;
   submitLabel: string;
   markOnboardingCompleted?: boolean;
+  guidedWizard?: boolean;
   onCompleted?: (updated: UserPublic) => void;
 }
+
+const WIZARD_STEPS = [
+  { step: 1, title: "About You", subtitle: "Your name, college, degree, and academic year." },
+  { step: 2, title: "Skills", subtitle: "Tell peers what you can teach and what you want to learn." },
+  { step: 3, title: "Learning Preferences", subtitle: "Set your format, weekly hours, and learning goals." },
+  { step: 4, title: "Complete Profile", subtitle: "Review your profile and enter your Growvia workspace." },
+] as const;
 
 export function StudentProfileForm({
   user,
   submitLabel,
   markOnboardingCompleted = false,
+  guidedWizard = false,
   onCompleted,
 }: StudentProfileFormProps) {
   const { setUser, refreshSession } = useAuth();
+  const [wizardStep, setWizardStep] = useState<number>(1);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(user.avatar_url);
   const [collegeId, setCollegeId] = useState<string | null>(user.college_id);
   const [skillError, setSkillError] = useState<string | null>(null);
@@ -177,8 +187,45 @@ export function StudentProfileForm({
         ? "Unable to save profile details."
         : null);
 
+  const handleNextStep = async () => {
+    setSkillError(null);
+    if (wizardStep === 1) {
+      const ok = await form.trigger([
+        "full_name",
+        "college_name",
+        "degree",
+        "branch",
+        "current_academic_year",
+        "graduation_year",
+        "city",
+        "state",
+      ]);
+      if (!ok) return;
+    }
+    if (wizardStep === 2 && selectedSkills.length === 0) {
+      setSkillError("Add at least one skill you can teach or want to learn before continuing.");
+      return;
+    }
+    setWizardStep((s) => Math.min(4, s + 1));
+  };
+
   return (
     <form onSubmit={form.handleSubmit(handleValidSubmit)} noValidate className="space-y-8">
+      {guidedWizard && (
+        <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-3">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-600">
+            <span>Step {wizardStep} of 4 · {WIZARD_STEPS[wizardStep - 1].title}</span>
+            <span>{Math.round((wizardStep / 4) * 100)}% complete</span>
+          </div>
+          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+            <div
+              className="h-full rounded-full bg-emerald-600 transition-all duration-200"
+              style={{ width: `${(wizardStep / 4) * 100}%` }}
+            />
+          </div>
+          <p className="text-xs text-slate-600">{WIZARD_STEPS[wizardStep - 1].subtitle}</p>
+        </div>
+      )}
       {apiError && (
         <Alert variant="destructive">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
@@ -194,6 +241,8 @@ export function StudentProfileForm({
       )}
 
       {/* 1. Basic Identity & Profile Image */}
+      {(!guidedWizard || wizardStep === 1) && (
+      <>
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-lg font-bold text-navy-900">1. Student Identity</h2>
@@ -363,30 +412,35 @@ export function StudentProfileForm({
           />
         </div>
       </section>
+      </>
+      )}
 
-      <Separator />
+      {!guidedWizard && <Separator />}
 
       {/* 3. Skills Configuration */}
+      {(!guidedWizard || wizardStep === 2) && (
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-lg font-bold text-navy-900">
-            3. Skills You Teach & Want to Learn
+            {guidedWizard ? "Skills You Teach & Want to Learn" : "3. Skills You Teach & Want to Learn"}
           </h2>
           <p className="text-xs text-slate-500">
-            Add multiple skills with your proficiency level (Beginner, Intermediate, Advanced).
+            Add at least one skill you can teach or want to learn so peers can match with you.
           </p>
         </div>
 
         <SkillSelector selected={selectedSkills} onChange={setSelectedSkills} />
       </section>
+      )}
 
-      <Separator />
+      {!guidedWizard && <Separator />}
 
       {/* 4. Learning Goals, Availability & Visibility */}
+      {(!guidedWizard || wizardStep === 3) && (
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-lg font-bold text-navy-900">
-            4. Learning Preferences, Availability & Visibility
+            {guidedWizard ? "Learning Preferences & Availability" : "4. Learning Preferences, Availability & Visibility"}
           </h2>
         </div>
 
@@ -451,10 +505,68 @@ export function StudentProfileForm({
           />
         </div>
       </section>
+      )}
 
-      <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending}>
-        {mutation.isPending ? "Saving..." : submitLabel}
-      </Button>
+      {guidedWizard && wizardStep === 4 && (
+        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 space-y-4">
+          <div>
+            <h2 className="font-display text-lg font-bold text-navy-900">Profile Preview</h2>
+            <p className="text-xs text-slate-600">
+              Confirm your details below. You can always update your profile or skills later from the top-right Account menu.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 text-sm">
+            <div>
+              <p className="text-xs text-slate-500">Name</p>
+              <p className="font-semibold text-navy-900">{form.watch("full_name")}</p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">College & Program</p>
+              <p className="font-semibold text-navy-900">
+                {form.watch("college_name")} · {form.watch("degree")} ({form.watch("branch")})
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Skills I Can Teach</p>
+              <p className="font-medium text-slate-800">
+                {selectedSkills.filter((s) => s.direction === "teach").map((s) => s.skill_name).join(", ") || "None yet"}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-slate-500">Skills I Want to Learn</p>
+              <p className="font-medium text-slate-800">
+                {selectedSkills.filter((s) => s.direction === "learn").map((s) => s.skill_name).join(", ") || "None yet"}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {guidedWizard ? (
+        <div className="flex items-center justify-between gap-3 pt-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setWizardStep((s) => Math.max(1, s - 1))}
+            disabled={wizardStep === 1 || mutation.isPending}
+          >
+            Back
+          </Button>
+          {wizardStep < 4 ? (
+            <Button type="button" onClick={() => void handleNextStep()}>
+              Continue to Step {wizardStep + 1}
+            </Button>
+          ) : (
+            <Button type="submit" size="lg" disabled={mutation.isPending}>
+              {mutation.isPending ? "Saving..." : submitLabel}
+            </Button>
+          )}
+        </div>
+      ) : (
+        <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending}>
+          {mutation.isPending ? "Saving..." : submitLabel}
+        </Button>
+      )}
     </form>
   );
 }

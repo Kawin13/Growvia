@@ -11,7 +11,7 @@ import {
   Wifi,
   WifiOff,
 } from "lucide-react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { COMMUNICATION_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
@@ -251,7 +251,7 @@ export function MessagesPage() {
         <div>
           <h1 className="font-display text-3xl font-extrabold text-navy-900">Messages</h1>
           <p className="text-sm text-slate-600">
-            Real-time encrypted WebSocket conversations with session peers and study partners.
+            Use Messages to discuss learning requirements, share information and coordinate your sessions.
           </p>
         </div>
         {activeConvId && (
@@ -278,9 +278,14 @@ export function MessagesPage() {
               Conversations ({conversationsQuery.data?.length ?? 0})
             </p>
             {!conversationsQuery.data || conversationsQuery.data.length === 0 ? (
-              <p className="px-2 py-8 text-center text-sm text-slate-500">
-                No conversations yet. Open a peer profile or session to start messaging.
-              </p>
+              <div className="px-2 py-8 text-center space-y-3">
+                <p className="text-sm text-slate-500">
+                  Your conversations will appear here when you connect with other students.
+                </p>
+                <Button size="sm" variant="outline" asChild>
+                  <Link to="/discover">Find a Student</Link>
+                </Button>
+              </div>
             ) : (
               <div className="space-y-1">
                 {conversationsQuery.data.map((conv) => (

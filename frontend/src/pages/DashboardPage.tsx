@@ -122,6 +122,40 @@ export function DashboardPage() {
         <Alert variant="success">{resendMutation.data.message}</Alert>
       )}
 
+      {/* Next Recommended Action for New / Active Students */}
+      {(daily?.pending_sessions.length ?? 0) === 0 && (
+        <div className="flex flex-col gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-navy-900">
+              What you can do next: Find Your First Learning Partner
+            </p>
+            <p className="text-xs text-slate-700">
+              Browse students across Indian colleges who teach what you want to learn, or share your own skills to earn Growvia credits.
+            </p>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {user.skills_offered.slice(0, 3).map((s) => (
+                <Badge key={s.id} variant="default" className="text-[11px]">
+                  Can teach: {s.skill.name}
+                </Badge>
+              ))}
+              {user.skills_wanted.slice(0, 3).map((s) => (
+                <Badge key={s.id} variant="outline" className="text-[11px]">
+                  Learning: {s.skill.name}
+                </Badge>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Button asChild>
+              <Link to="/discover">Find Your First Learning Partner</Link>
+            </Button>
+            <Button variant="outline" asChild>
+              <Link to="/quick-help">Ask a Quick Question</Link>
+            </Button>
+          </div>
+        </div>
+      )}
+
       {/* Focused Overview Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>

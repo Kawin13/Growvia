@@ -81,10 +81,15 @@ export function WalletPage() {
 
       <Alert className="border-slate-200 bg-slate-50 text-slate-800">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-navy-700" aria-hidden="true" />
-        <span className="text-xs sm:text-sm">
-          Growvia credits are internal community points earned through peer teaching. They have no
-          monetary value and cannot be purchased, withdrawn, or transferred directly between users.
-        </span>
+        <div className="text-xs sm:text-sm space-y-1">
+          <p className="font-semibold text-navy-900">How Growvia Credits Work</p>
+          <p>
+            Earn credits by teaching other students and spend credits when learning from peers.
+            Credits are settled after both students confirm session completion. Cancelled sessions
+            release held credits, and disputed sessions require review. Growvia credits are internal,
+            non-monetary learning points — they have no monetary value and are not cash or withdrawable money.
+          </p>
+        </div>
       </Alert>
 
       {walletQuery.error && (
@@ -202,7 +207,7 @@ export function WalletPage() {
             <div className="h-40 animate-pulse rounded-xl bg-slate-100" />
           ) : !txQuery.data || txQuery.data.items.length === 0 ? (
             <p className="py-10 text-center text-sm text-slate-500">
-              No ledger transactions in this filter yet.
+              Your credit activity will appear here after you complete learning sessions.
             </p>
           ) : (
             <div className="divide-y divide-slate-100 rounded-xl border border-slate-200">

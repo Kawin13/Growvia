@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Compass, RotateCcw, Search, Sparkles, Users } from "lucide-react";
+import { Compass, RotateCcw, Search, SlidersHorizontal, Sparkles, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { DISCOVER_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
+import { FeatureExplainer } from "@/components/common/UxHelpers";
 import { StudentDiscoveryCard } from "@/components/discover/StudentDiscoveryCard";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -38,6 +39,7 @@ export function DiscoverPage() {
   const [proficiency, setProficiency] = useState<"" | SkillProficiency>("");
   const [learningFormat, setLearningFormat] = useState<"" | LearningFormat>("");
   const [minAvailability, setMinAvailability] = useState("");
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
   const [page, setPage] = useState(1);
 
   const effectiveMode = isAuthenticated ? mode : "browse";
@@ -190,12 +192,23 @@ export function DiscoverPage() {
 
       <SectionSubnav items={DISCOVER_SUBNAV} ariaLabel="Discover sections" />
 
+      <FeatureExplainer
+        title="Find Students"
+        whatItDoes="Find students from different colleges who can teach you a skill or swap skills with you."
+        whenToUse="Use this when you want to learn something from another student. For a single quick question, try Get Quick Help."
+        action={
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/quick-help">Need Quick Help Instead?</Link>
+          </Button>
+        }
+      />
+
       {/* Filters Card */}
       <Card>
         <CardContent className="p-5 space-y-4">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="discover-search">Search name or campus</Label>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="space-y-1.5 sm:col-span-2 lg:col-span-2">
+              <Label htmlFor="discover-search">Search by skill, student name, or college</Label>
               <div className="relative">
                 <Search
                   className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400"
@@ -208,12 +221,48 @@ export function DiscoverPage() {
                     setSearchText(e.target.value);
                     setPage(1);
                   }}
-                  placeholder="Name, college, city..."
+                  placeholder="Search Python, Java, UI/UX, or IIT Madras..."
                   className="pl-9"
                 />
               </div>
             </div>
 
+            <div className="space-y-1.5">
+              <Label htmlFor="discover-skill">Filter by Skill</Label>
+              <select
+                id="discover-skill"
+                value={skillId}
+                onChange={(e) => {
+                  setSkillId(e.target.value);
+                  setPage(1);
+                }}
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
+              >
+                <option value="">Any Skill</option>
+                {skillsQuery.data?.map((skill) => (
+                  <option key={skill.id} value={skill.id}>
+                    {skill.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-1">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={() => setShowMoreFilters((prev) => !prev)}
+              aria-expanded={showMoreFilters}
+            >
+              <SlidersHorizontal className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              {showMoreFilters ? "Hide Advanced Filters" : "More Filters (College, Location, Level)"}
+            </Button>
+          </div>
+
+          {showMoreFilters && (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 border-t border-slate-100 pt-4">
             <div className="space-y-1.5">
               <Label htmlFor="discover-category">Skill Category</Label>
               <select
@@ -230,26 +279,6 @@ export function DiscoverPage() {
                 {categoriesQuery.data?.map((cat) => (
                   <option key={cat.id} value={cat.id}>
                     {cat.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="space-y-1.5">
-              <Label htmlFor="discover-skill">Skill</Label>
-              <select
-                id="discover-skill"
-                value={skillId}
-                onChange={(e) => {
-                  setSkillId(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"
-              >
-                <option value="">Any Skill</option>
-                {skillsQuery.data?.map((skill) => (
-                  <option key={skill.id} value={skill.id}>
-                    {skill.name}
                   </option>
                 ))}
               </select>
@@ -373,6 +402,7 @@ export function DiscoverPage() {
               </div>
             </div>
           </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <p className="text-xs text-slate-500">

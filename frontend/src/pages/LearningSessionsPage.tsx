@@ -17,6 +17,7 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import { LEARNING_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
+import { FeatureExplainer } from "@/components/common/UxHelpers";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -262,6 +263,12 @@ export function LearningSessionsPage() {
 
       <SectionSubnav items={LEARNING_SUBNAV} ariaLabel="My Learning sections" />
 
+      <FeatureExplainer
+        title="Learning Sessions"
+        whatItDoes="A session is a planned learning meeting between two students."
+        whenToUse="Use this after your learning request has been accepted, or to schedule a meeting directly with a peer. Both students must confirm completion before credits settle."
+      />
+
       {errorMsg && <Alert variant="destructive">{errorMsg}</Alert>}
       {successMsg && <Alert variant="success">{successMsg}</Alert>}
 
@@ -446,8 +453,13 @@ export function LearningSessionsPage() {
         <div className="h-44 animate-pulse rounded-xl border border-slate-200 bg-white" />
       ) : !sessionsQuery.data || sessionsQuery.data.items.length === 0 ? (
         <Card>
-          <CardContent className="py-12 text-center text-sm text-slate-600">
-            No learning sessions in this view yet.
+          <CardContent className="py-12 text-center space-y-3">
+            <p className="text-sm text-slate-600">
+              You don&apos;t have any scheduled learning sessions yet.
+            </p>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/discover">Explore Learning Opportunities</Link>
+            </Button>
           </CardContent>
         </Card>
       ) : (
@@ -465,6 +477,9 @@ export function LearningSessionsPage() {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
+                        <Badge variant={isLearner ? "outline" : "default"}>
+                          {isLearner ? "I'm Learning" : "I'm Teaching"}
+                        </Badge>
                         {sess.skill && <Badge>{sess.skill.name}</Badge>}
                         <Badge variant="outline" className="uppercase">
                           {sess.status}

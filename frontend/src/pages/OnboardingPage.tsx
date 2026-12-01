@@ -28,8 +28,9 @@ export function OnboardingPage() {
         <CardContent>
           <StudentProfileForm
             user={user}
-            submitLabel="Complete Onboarding & View Dashboard"
+            submitLabel="Complete Profile & Enter Dashboard"
             markOnboardingCompleted
+            guidedWizard
             onCompleted={() => navigate("/dashboard", { replace: true })}
           />
         </CardContent>

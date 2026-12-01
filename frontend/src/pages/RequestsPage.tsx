@@ -14,6 +14,7 @@ import { Link } from "react-router-dom";
 
 import { LEARNING_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
+import { FeatureExplainer, WorkflowStepper } from "@/components/common/UxHelpers";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -175,6 +176,17 @@ export function RequestsPage() {
 
       <SectionSubnav items={LEARNING_SUBNAV} ariaLabel="My Learning sections" />
 
+      <FeatureExplainer
+        title="Learning Requests"
+        whatItDoes="A learning request is the first step to connecting with someone who can teach you or learn from you."
+        whenToUse="Use this to accept or decline requests you received, or schedule a session once a request is accepted."
+        action={
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/learning-sessions">View Sessions</Link>
+          </Button>
+        }
+      />
+
       <div className="flex flex-wrap items-center gap-2">
         {["all", "pending", "accepted", "scheduled", "completed", "rejected", "cancelled"].map((st) => (
           <Button
@@ -200,10 +212,12 @@ export function RequestsPage() {
             <Card>
               <CardContent className="py-12 text-center space-y-3">
                 <p className="text-sm text-slate-600">
-                  No {activeTab === "incoming" ? "received" : "sent"} learning requests found.
+                  {activeTab === "incoming"
+                    ? "You haven't received any learning requests yet. Explore students and connect with someone who can help you learn."
+                    : "You haven't sent any learning requests yet. Explore students to find a mentor or study partner."}
                 </p>
                 <Button variant="outline" asChild>
-                  <Link to="/discover">Find Peers to Learn With</Link>
+                  <Link to="/discover">Explore Students</Link>
                 </Button>
               </CardContent>
             </Card>
@@ -341,6 +355,30 @@ export function RequestsPage() {
                     </div>
 
                     <p className="text-sm text-slate-700">{req.description}</p>
+
+                    <WorkflowStepper
+                      status={req.status}
+                      bothConfirmed={
+                        req.learner_confirmed_completion && req.mentor_confirmed_completion
+                      }
+                      nextHint={
+                        req.status === "pending"
+                          ? isMentor
+                            ? "Accept this request to move forward, or decline if you are unavailable."
+                            : "Your request was sent. Waiting for this student to accept or decline."
+                          : req.status === "accepted"
+                            ? "You have accepted this learning request. Click Schedule Session to arrange a time."
+                            : req.status === "scheduled"
+                              ? "Meet your learning partner at the scheduled time, then both students confirm completion to settle credits."
+                              : req.status === "completed"
+                                ? "Session completed and credits settled! Leave feedback on your partner's profile or sessions page."
+                                : req.status === "cancelled"
+                                  ? "This request was cancelled. Any applicable credit hold has been released."
+                                  : req.status === "rejected"
+                                    ? "This request was declined. Explore other students who teach this skill."
+                                    : "This request is under dispute review."
+                      }
+                    />
 
                     {req.scheduled_start && (
                       <div className="flex flex-wrap items-center gap-4 rounded-lg bg-emerald-50/70 px-3 py-2 text-xs text-emerald-950">

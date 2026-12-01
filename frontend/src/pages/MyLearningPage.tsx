@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { BookOpen, Calendar, GraduationCap, Inbox, Send } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { LEARNING_SUBNAV } from "@/app/layouts/navigation-config";
 import { EmptyState, LoadingSkeleton } from "@/components/common/EmptyState";
@@ -20,6 +20,8 @@ import type {
 
 export function MyLearningPage() {
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
+  const activeFocus = searchParams.get("tab");
 
   const incomingQuery = useQuery({
     queryKey: ["learning-requests", "overview-incoming"],
@@ -92,7 +94,8 @@ export function MyLearningPage() {
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
           {/* My Teaching Column */}
-          <Card className="border-emerald-200/80">
+          {activeFocus !== "learning" && (
+          <Card className={activeFocus === "teaching" ? "border-emerald-400 lg:col-span-2" : "border-emerald-200/80"}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-2 text-lg text-navy-900">
@@ -178,9 +181,11 @@ export function MyLearningPage() {
               </div>
             </CardContent>
           </Card>
+          )}
 
           {/* My Learning Column */}
-          <Card className="border-navy-200/80">
+          {activeFocus !== "teaching" && (
+          <Card className={activeFocus === "learning" ? "border-navy-400 lg:col-span-2" : "border-navy-200/80"}>
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-2 text-lg text-navy-900">
@@ -271,6 +276,7 @@ export function MyLearningPage() {
               </div>
             </CardContent>
           </Card>
+          )}
         </div>
       )}
     </div>

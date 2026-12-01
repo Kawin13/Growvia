@@ -18,6 +18,7 @@ import { Link } from "react-router-dom";
 
 import { DISCOVER_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
+import { FeatureExplainer } from "@/components/common/UxHelpers";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -323,6 +324,12 @@ export function QuickHelpPage() {
       </div>
 
       <SectionSubnav items={DISCOVER_SUBNAV} ariaLabel="Discover sections" />
+
+      <FeatureExplainer
+        title="Get Quick Help"
+        whatItDoes="Ask another student for help with a specific question or problem."
+        whenToUse="Use this when you need a quick explanation rather than a full learning arrangement."
+      />
 
       {bannerError && <Alert variant="destructive">{bannerError}</Alert>}
       {bannerSuccess && <Alert variant="success">{bannerSuccess}</Alert>}
