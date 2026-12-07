@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
 
   /* Growvia Botanical Palette: Warm Cream + Soft Sage + Deep Forest Green */
   --color-navy-950: #11211a;
@@ -62,9 +62,8 @@
   h1, .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 35, "WONK" 0;
     letter-spacing: -0.025em;
-    line-height: 1.15;
+    line-height: 1.12;
   }
   h2, h3, h4 {
     font-family: var(--font-sans);
