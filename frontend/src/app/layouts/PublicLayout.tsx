@@ -72,7 +72,7 @@ export function PublicLayout() {
     const topBarTitle = getPageTitleForPath(location.pathname);
 
     return (
-      <div className="min-h-screen flex bg-slate-50/60 text-foreground">
+      <div className="min-h-screen flex bg-background text-foreground">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -84,11 +84,11 @@ export function PublicLayout() {
         <aside
           aria-label="Sidebar navigation"
           className={cn(
-            "hidden lg:flex flex-col shrink-0 border-r border-slate-200 bg-white transition-all duration-200 sticky top-0 h-screen",
+            "hidden lg:flex flex-col shrink-0 border-r border-border bg-card transition-all duration-200 sticky top-0 h-screen",
             sidebarCollapsed ? "w-20" : "w-64"
           )}
         >
-          <div className="flex h-16 items-center justify-between border-b border-slate-200 px-4">
+          <div className="flex h-16 items-center justify-between border-b border-border px-4">
             {!sidebarCollapsed && <BrandLogo />}
             <button
               type="button"
@@ -149,7 +149,7 @@ export function PublicLayout() {
 
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 sm:px-6 backdrop-blur-md">
+          <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-card/95 px-4 sm:px-6 backdrop-blur-md">
             <div className="flex items-center gap-3 min-w-0">
               <div className="lg:hidden">
                 <BrandLogo />
@@ -222,7 +222,7 @@ export function PublicLayout() {
         Skip to main content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 

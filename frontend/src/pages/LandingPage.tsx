@@ -63,22 +63,26 @@ export function LandingPage() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+      <section className="relative overflow-hidden border-b border-border bg-background">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-emerald-50/70 to-transparent"
+          className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-emerald-100/70 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-honey-400/15 blur-3xl"
         />
         <div className="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-6">
-              <Badge variant="default" className="px-3 py-1">
+              <Badge variant="default" className="px-3.5 py-1.5">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                 India-Wide Multi-College Student Network
               </Badge>
 
-              <h1 className="font-display text-4xl font-extrabold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]">
+              <h1 className="font-display text-4xl font-semibold tracking-tight text-navy-900 sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
                 Learn real skills from peers.{" "}
-                <span className="text-emerald-600">Grow across campuses.</span>
+                <em className="italic font-medium text-emerald-600">Grow across campuses.</em>
               </h1>
 
               <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
