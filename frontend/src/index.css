@@ -54,11 +54,21 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     line-height: 1.6;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
-  h1, h2, h3, h4 {
+  h1, .font-display {
     font-family: var(--font-display);
     font-optical-sizing: auto;
-    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 35, "WONK" 0;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  h2, h3, h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
   }
 }
