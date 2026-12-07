@@ -13,7 +13,7 @@ function normalizeApiBaseUrl(raw?: string): string {
   return trimmed;
 }
 
-const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
+export const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 let accessToken: string | null = null;
 let refreshPromise: Promise<string | null> | null = null;

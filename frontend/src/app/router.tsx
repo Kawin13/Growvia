@@ -1,114 +1,142 @@
+import { Suspense, lazy, type ComponentType } from "react";
 import { createBrowserRouter } from "react-router-dom";
 
 import { PublicLayout } from "@/app/layouts/PublicLayout";
 import { ProtectedRoute } from "@/features/auth/ProtectedRoute";
-import { AboutPage } from "@/pages/AboutPage";
-import { AdminPage } from "@/pages/AdminPage";
-import { ChallengesPage } from "@/pages/ChallengesPage";
-import { CollegesPage } from "@/pages/CollegesPage";
-import { DashboardPage } from "@/pages/DashboardPage";
-import { DiscoverPage } from "@/pages/DiscoverPage";
-import { ExploreSkillsPage } from "@/pages/ExploreSkillsPage";
-import { ForgotPasswordPage } from "@/pages/ForgotPasswordPage";
-import { GoogleCallbackPage } from "@/pages/GoogleCallbackPage";
-import { HowItWorksPage } from "@/pages/HowItWorksPage";
-import { LandingPage } from "@/pages/LandingPage";
-import { LearningSessionsPage } from "@/pages/LearningSessionsPage";
-import { MessagesPage } from "@/pages/MessagesPage";
-import { MyGrowthPage } from "@/pages/MyGrowthPage";
-import { MyLearningPage } from "@/pages/MyLearningPage";
-import { NotFoundPage } from "@/pages/NotFoundPage";
-import { NotificationsPage } from "@/pages/NotificationsPage";
-import { OnboardingPage } from "@/pages/OnboardingPage";
-import { PortfolioPage } from "@/pages/PortfolioPage";
-import { PrivacyPolicyPage } from "@/pages/PrivacyPolicyPage";
-import { ProfileEditPage } from "@/pages/ProfileEditPage";
-import { PublicProfilePage } from "@/pages/PublicProfilePage";
-import { QuickHelpPage } from "@/pages/QuickHelpPage";
-import { RegisterPage } from "@/pages/RegisterPage";
-import { RequestsPage } from "@/pages/RequestsPage";
-import { ResetPasswordPage } from "@/pages/ResetPasswordPage";
-import { ReviewsPage } from "@/pages/ReviewsPage";
-import { SessionsPage } from "@/pages/SessionsPage";
-import { SettingsPage } from "@/pages/SettingsPage";
-import { SignInPage } from "@/pages/SignInPage";
-import { TermsPage } from "@/pages/TermsPage";
-import { UnauthorizedPage } from "@/pages/UnauthorizedPage";
-import { VerifyEmailPage } from "@/pages/VerifyEmailPage";
-import { WalletPage } from "@/pages/WalletPage";
+
+function lazyPage<T extends Record<string, ComponentType>>(
+  loader: () => Promise<T>,
+  exportName: keyof T
+) {
+  return lazy(async () => {
+    const mod = await loader();
+    return { default: mod[exportName] };
+  });
+}
+
+const AboutPage = lazyPage(() => import("@/pages/AboutPage"), "AboutPage");
+const AdminPage = lazyPage(() => import("@/pages/AdminPage"), "AdminPage");
+const ChallengesPage = lazyPage(() => import("@/pages/ChallengesPage"), "ChallengesPage");
+const CollegesPage = lazyPage(() => import("@/pages/CollegesPage"), "CollegesPage");
+const DashboardPage = lazyPage(() => import("@/pages/DashboardPage"), "DashboardPage");
+const DiscoverPage = lazyPage(() => import("@/pages/DiscoverPage"), "DiscoverPage");
+const ExploreSkillsPage = lazyPage(() => import("@/pages/ExploreSkillsPage"), "ExploreSkillsPage");
+const ForgotPasswordPage = lazyPage(() => import("@/pages/ForgotPasswordPage"), "ForgotPasswordPage");
+const GoogleCallbackPage = lazyPage(() => import("@/pages/GoogleCallbackPage"), "GoogleCallbackPage");
+const HowItWorksPage = lazyPage(() => import("@/pages/HowItWorksPage"), "HowItWorksPage");
+const LandingPage = lazyPage(() => import("@/pages/LandingPage"), "LandingPage");
+const LearningSessionsPage = lazyPage(() => import("@/pages/LearningSessionsPage"), "LearningSessionsPage");
+const MessagesPage = lazyPage(() => import("@/pages/MessagesPage"), "MessagesPage");
+const MyGrowthPage = lazyPage(() => import("@/pages/MyGrowthPage"), "MyGrowthPage");
+const MyLearningPage = lazyPage(() => import("@/pages/MyLearningPage"), "MyLearningPage");
+const NotFoundPage = lazyPage(() => import("@/pages/NotFoundPage"), "NotFoundPage");
+const NotificationsPage = lazyPage(() => import("@/pages/NotificationsPage"), "NotificationsPage");
+const OnboardingPage = lazyPage(() => import("@/pages/OnboardingPage"), "OnboardingPage");
+const PortfolioPage = lazyPage(() => import("@/pages/PortfolioPage"), "PortfolioPage");
+const PrivacyPolicyPage = lazyPage(() => import("@/pages/PrivacyPolicyPage"), "PrivacyPolicyPage");
+const ProfileEditPage = lazyPage(() => import("@/pages/ProfileEditPage"), "ProfileEditPage");
+const PublicProfilePage = lazyPage(() => import("@/pages/PublicProfilePage"), "PublicProfilePage");
+const QuickHelpPage = lazyPage(() => import("@/pages/QuickHelpPage"), "QuickHelpPage");
+const RegisterPage = lazyPage(() => import("@/pages/RegisterPage"), "RegisterPage");
+const RequestsPage = lazyPage(() => import("@/pages/RequestsPage"), "RequestsPage");
+const ResetPasswordPage = lazyPage(() => import("@/pages/ResetPasswordPage"), "ResetPasswordPage");
+const ReviewsPage = lazyPage(() => import("@/pages/ReviewsPage"), "ReviewsPage");
+const SessionsPage = lazyPage(() => import("@/pages/SessionsPage"), "SessionsPage");
+const SettingsPage = lazyPage(() => import("@/pages/SettingsPage"), "SettingsPage");
+const SignInPage = lazyPage(() => import("@/pages/SignInPage"), "SignInPage");
+const TermsPage = lazyPage(() => import("@/pages/TermsPage"), "TermsPage");
+const UnauthorizedPage = lazyPage(() => import("@/pages/UnauthorizedPage"), "UnauthorizedPage");
+const VerifyEmailPage = lazyPage(() => import("@/pages/VerifyEmailPage"), "VerifyEmailPage");
+const WalletPage = lazyPage(() => import("@/pages/WalletPage"), "WalletPage");
+
+function withSuspense(node: React.ReactNode) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-4" aria-busy="true">
+          <div className="h-10 w-64 animate-pulse rounded-xl bg-muted" />
+          <div className="h-32 w-full animate-pulse rounded-2xl bg-muted/80" />
+          <div className="h-32 w-full animate-pulse rounded-2xl bg-muted/60" />
+        </div>
+      }
+    >
+      {node}
+    </Suspense>
+  );
+}
 
 export const router = createBrowserRouter([
   {
     element: <PublicLayout />,
     children: [
-      { path: "/", element: <LandingPage /> },
-      { path: "/sign-in", element: <SignInPage /> },
-      { path: "/register", element: <RegisterPage /> },
-      { path: "/forgot-password", element: <ForgotPasswordPage /> },
-      { path: "/reset-password", element: <ResetPasswordPage /> },
-      { path: "/verify-email", element: <VerifyEmailPage /> },
-      { path: "/auth/google/callback", element: <GoogleCallbackPage /> },
-      { path: "/discover", element: <DiscoverPage /> },
-      { path: "/skills", element: <ExploreSkillsPage /> },
-      { path: "/quick-help", element: <QuickHelpPage /> },
-      { path: "/colleges", element: <CollegesPage /> },
-      { path: "/u/:username", element: <PublicProfilePage /> },
-      { path: "/portfolio/:username", element: <PortfolioPage /> },
-      { path: "/about", element: <AboutPage /> },
-      { path: "/how-it-works", element: <HowItWorksPage /> },
-      { path: "/privacy", element: <PrivacyPolicyPage /> },
-      { path: "/terms", element: <TermsPage /> },
-      { path: "/unauthorized", element: <UnauthorizedPage /> },
+      { path: "/", element: withSuspense(<LandingPage />) },
+      { path: "/sign-in", element: withSuspense(<SignInPage />) },
+      { path: "/register", element: withSuspense(<RegisterPage />) },
+      { path: "/forgot-password", element: withSuspense(<ForgotPasswordPage />) },
+      { path: "/reset-password", element: withSuspense(<ResetPasswordPage />) },
+      { path: "/verify-email", element: withSuspense(<VerifyEmailPage />) },
+      { path: "/auth/google/callback", element: withSuspense(<GoogleCallbackPage />) },
+      { path: "/discover", element: withSuspense(<DiscoverPage />) },
+      { path: "/skills", element: withSuspense(<ExploreSkillsPage />) },
+      { path: "/quick-help", element: withSuspense(<QuickHelpPage />) },
+      { path: "/colleges", element: withSuspense(<CollegesPage />) },
+      { path: "/u/:username", element: withSuspense(<PublicProfilePage />) },
+      { path: "/portfolio/:username", element: withSuspense(<PortfolioPage />) },
+      { path: "/about", element: withSuspense(<AboutPage />) },
+      { path: "/how-it-works", element: withSuspense(<HowItWorksPage />) },
+      { path: "/privacy", element: withSuspense(<PrivacyPolicyPage />) },
+      { path: "/terms", element: withSuspense(<TermsPage />) },
+      { path: "/unauthorized", element: withSuspense(<UnauthorizedPage />) },
       {
         element: <ProtectedRoute />,
         children: [
-          { path: "/dashboard", element: <DashboardPage /> },
-          { path: "/home", element: <DashboardPage /> },
-          { path: "/learning", element: <MyLearningPage /> },
-          { path: "/requests", element: <RequestsPage /> },
-          { path: "/learning-sessions", element: <LearningSessionsPage /> },
-          { path: "/messages", element: <MessagesPage /> },
-          { path: "/notifications", element: <NotificationsPage /> },
-          { path: "/growth", element: <MyGrowthPage /> },
-          { path: "/wallet", element: <WalletPage /> },
-          { path: "/portfolio", element: <PortfolioPage /> },
-          { path: "/reviews", element: <ReviewsPage /> },
-          { path: "/challenges", element: <ChallengesPage /> },
-          { path: "/onboarding", element: <OnboardingPage /> },
-          { path: "/profile/edit", element: <ProfileEditPage /> },
-          { path: "/settings", element: <SettingsPage /> },
-          { path: "/settings/privacy", element: <SettingsPage /> },
-          { path: "/sessions", element: <SessionsPage /> },
-          { path: "/security", element: <SessionsPage /> },
+          { path: "/dashboard", element: withSuspense(<DashboardPage />) },
+          { path: "/home", element: withSuspense(<DashboardPage />) },
+          { path: "/learning", element: withSuspense(<MyLearningPage />) },
+          { path: "/requests", element: withSuspense(<RequestsPage />) },
+          { path: "/learning-sessions", element: withSuspense(<LearningSessionsPage />) },
+          { path: "/messages", element: withSuspense(<MessagesPage />) },
+          { path: "/notifications", element: withSuspense(<NotificationsPage />) },
+          { path: "/growth", element: withSuspense(<MyGrowthPage />) },
+          { path: "/wallet", element: withSuspense(<WalletPage />) },
+          { path: "/portfolio", element: withSuspense(<PortfolioPage />) },
+          { path: "/reviews", element: withSuspense(<ReviewsPage />) },
+          { path: "/challenges", element: withSuspense(<ChallengesPage />) },
+          { path: "/onboarding", element: withSuspense(<OnboardingPage />) },
+          { path: "/profile/edit", element: withSuspense(<ProfileEditPage />) },
+          { path: "/settings", element: withSuspense(<SettingsPage />) },
+          { path: "/settings/privacy", element: withSuspense(<SettingsPage />) },
+          { path: "/sessions", element: withSuspense(<SessionsPage />) },
+          { path: "/security", element: withSuspense(<SessionsPage />) },
         ],
       },
       {
         element: <ProtectedRoute allowedRoles={["moderator", "admin"]} />,
         children: [
-          { path: "/mod", element: <AdminPage /> },
-          { path: "/mod/reports", element: <AdminPage /> },
-          { path: "/mod/disputes", element: <AdminPage /> },
-          { path: "/mod/content", element: <AdminPage /> },
-          { path: "/mod/safety", element: <AdminPage /> },
-          { path: "/mod/audit", element: <AdminPage /> },
+          { path: "/mod", element: withSuspense(<AdminPage />) },
+          { path: "/mod/reports", element: withSuspense(<AdminPage />) },
+          { path: "/mod/disputes", element: withSuspense(<AdminPage />) },
+          { path: "/mod/content", element: withSuspense(<AdminPage />) },
+          { path: "/mod/safety", element: withSuspense(<AdminPage />) },
+          { path: "/mod/audit", element: withSuspense(<AdminPage />) },
         ],
       },
       {
         element: <ProtectedRoute allowedRoles={["admin", "moderator"]} />,
         children: [
-          { path: "/admin", element: <AdminPage /> },
-          { path: "/admin/students", element: <AdminPage /> },
-          { path: "/admin/colleges", element: <AdminPage /> },
-          { path: "/admin/skills", element: <AdminPage /> },
-          { path: "/admin/reports", element: <AdminPage /> },
-          { path: "/admin/disputes", element: <AdminPage /> },
-          { path: "/admin/ledger", element: <AdminPage /> },
-          { path: "/admin/analytics", element: <AdminPage /> },
-          { path: "/admin/settings", element: <AdminPage /> },
-          { path: "/admin/audit", element: <AdminPage /> },
+          { path: "/admin", element: withSuspense(<AdminPage />) },
+          { path: "/admin/students", element: withSuspense(<AdminPage />) },
+          { path: "/admin/colleges", element: withSuspense(<AdminPage />) },
+          { path: "/admin/skills", element: withSuspense(<AdminPage />) },
+          { path: "/admin/reports", element: withSuspense(<AdminPage />) },
+          { path: "/admin/disputes", element: withSuspense(<AdminPage />) },
+          { path: "/admin/ledger", element: withSuspense(<AdminPage />) },
+          { path: "/admin/analytics", element: withSuspense(<AdminPage />) },
+          { path: "/admin/settings", element: withSuspense(<AdminPage />) },
+          { path: "/admin/audit", element: withSuspense(<AdminPage />) },
         ],
       },
-      { path: "*", element: <NotFoundPage /> },
+      { path: "*", element: withSuspense(<NotFoundPage />) },
     ],
   },
 ]);
