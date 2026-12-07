@@ -180,7 +180,7 @@ export function WalletPage() {
             <div>
               <CardTitle>Ledger Transaction History</CardTitle>
               <CardDescription>
-                Auditable double-entry history backed by PostgreSQL locks & idempotency keys.
+                Your credit activity from peer teaching and learning sessions.
               </CardDescription>
             </div>
             <div className="flex flex-wrap gap-1.5">

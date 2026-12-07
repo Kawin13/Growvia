@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 
 import { DISCOVER_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
-import { FeatureExplainer } from "@/components/common/UxHelpers";
 import { StudentDiscoveryCard } from "@/components/discover/StudentDiscoveryCard";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -191,17 +190,6 @@ export function DiscoverPage() {
       </div>
 
       <SectionSubnav items={DISCOVER_SUBNAV} ariaLabel="Discover sections" />
-
-      <FeatureExplainer
-        title="Find Students"
-        whatItDoes="Find students from different colleges who can teach you a skill or swap skills with you."
-        whenToUse="Use this when you want to learn something from another student. For a single quick question, try Get Quick Help."
-        action={
-          <Button variant="outline" size="sm" asChild>
-            <Link to="/quick-help">Need Quick Help Instead?</Link>
-          </Button>
-        }
-      />
 
       {/* Filters Card */}
       <Card>

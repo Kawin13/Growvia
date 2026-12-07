@@ -102,10 +102,6 @@ export function LandingPage() {
                   <Link to="/how-it-works">Explore How It Works</Link>
                 </Button>
               </div>
-
-              <p className="text-xs font-medium tracking-wide text-slate-500">
-                CONNECT. LEARN. EVOLVE.
-              </p>
             </div>
 
             <div className="lg:col-span-5">
@@ -140,20 +136,11 @@ export function LandingPage() {
                   <li className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
                     <span>
-                      <strong className="text-white">Security first:</strong> Institutional email
-                      verification, Argon2id credentials, and private student messaging.
+                      <strong className="text-white">Security first:</strong> Protected student
+                      accounts, college verification, and private peer messaging.
                     </span>
                   </li>
                 </ul>
-
-                <div className="mt-6 rounded-xl bg-navy-800/90 p-4 border border-white/10">
-                  <p className="text-xs uppercase tracking-wider text-emerald-300 font-semibold">
-                    Tagline
-                  </p>
-                  <p className="mt-1 font-display text-lg font-bold text-white">
-                    Connect. Learn. Evolve.
-                  </p>
-                </div>
               </div>
             </div>
           </div>
@@ -195,14 +182,14 @@ export function LandingPage() {
       </section>
 
       {/* 3-Step Flow */}
-      <section className="border-y border-slate-200 bg-white">
+      <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">
                 Three steps from campus silo to nationwide growth
               </h2>
-              <p className="mt-2 text-slate-600">
+              <p className="mt-2 text-muted-foreground">
                 Simple onboarding built for students from first-year learners to final-year mentors.
               </p>
             </div>
@@ -217,7 +204,7 @@ export function LandingPage() {
             {WORKFLOW_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-6"
+                className="rounded-2xl border border-border bg-background p-6"
               >
                 <span className="font-display text-sm font-extrabold text-emerald-700">
                   STEP {item.step}

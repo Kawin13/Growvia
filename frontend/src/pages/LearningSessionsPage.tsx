@@ -17,7 +17,6 @@ import { Link, useSearchParams } from "react-router-dom";
 
 import { LEARNING_SUBNAV } from "@/app/layouts/navigation-config";
 import { SectionSubnav } from "@/components/common/TabBar";
-import { FeatureExplainer } from "@/components/common/UxHelpers";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -262,12 +261,6 @@ export function LearningSessionsPage() {
       </div>
 
       <SectionSubnav items={LEARNING_SUBNAV} ariaLabel="My Learning sections" />
-
-      <FeatureExplainer
-        title="Learning Sessions"
-        whatItDoes="A session is a planned learning meeting between two students."
-        whenToUse="Use this after your learning request has been accepted, or to schedule a meeting directly with a peer. Both students must confirm completion before credits settle."
-      />
 
       {errorMsg && <Alert variant="destructive">{errorMsg}</Alert>}
       {successMsg && <Alert variant="success">{successMsg}</Alert>}

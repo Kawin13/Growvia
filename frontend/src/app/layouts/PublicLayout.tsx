@@ -25,13 +25,11 @@ import { cn } from "@/lib/utils";
 import type { NotificationListResponse } from "@/types/api";
 
 const PUBLIC_NAV_LINKS = [
-  { to: "/discover", label: "Discover" },
+  { to: "/discover", label: "Explore" },
   { to: "/quick-help", label: "Quick Help" },
   { to: "/colleges", label: "Colleges" },
   { to: "/how-it-works", label: "How It Works" },
   { to: "/about", label: "About" },
-  { to: "/privacy", label: "Privacy" },
-  { to: "/terms", label: "Terms" },
 ];
 
 export function PublicLayout() {
